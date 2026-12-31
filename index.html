@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f5c3e">
+  <meta name="description" content="Jurnal 7 Kebiasaan Anak Indonesia Hebat — Kelas 2 SD Negeri 2 Bulurejo. Aplikasi offline untuk membimbing anak menjadi Generasi Emas.">
+  <title>Jurnal 7 Kebiasaan Anak Indonesia Hebat — SD Negeri 2 Bulurejo</title>
+  <link rel="icon" href="./assets/logosd.png">
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- ==================== MOBILE TOPBAR ==================== -->
+  <nav class="mobile-topbar d-lg-none">
+    <button class="btn-menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Buka menu">
+      <span class="hamburger"><i></i><i></i><i></i></span>
+    </button>
+    <div class="mobile-brand">
+      <img src="./assets/logosd.png" alt="Logo SD Negeri 2 Bulurejo">
+      <span>7 Kebiasaan Hebat</span>
+    </div>
+    <button class="btn-top-narrate" type="button" id="mobileStopNarration" title="Hentikan Narasi" aria-label="Hentikan Narasi">🔊</button>
+  </nav>
+
+  <!-- ==================== SIDEBAR DESKTOP ==================== -->
+  <aside class="sidebar d-none d-lg-flex flex-column">
+    <div class="sidebar-head">
+      <div class="logo-pair">
+        <img src="./assets/logokabupaten.jpg" alt="Logo Kabupaten Tanah Bumbu" class="logo-kab">
+        <img src="./assets/logosd.png" alt="Logo SD Negeri 2 Bulurejo" class="logo-sd">
+      </div>
+      <div class="sidebar-title">Jurnal 7 Kebiasaan</div>
+      <div class="sidebar-sub">Anak Indonesia Hebat</div>
+      <div class="sidebar-school">Kelas 2 · SD Negeri 2 Bulurejo</div>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="avatar">👨‍👩‍👦</div>
+      <div class="sidebar-user-info">
+        <div class="fw-bold" id="sideUserName">Mode Tamu</div>
+        <small id="sideUserRole">Silakan masuk</small>
+      </div>
+    </div>
+    <nav class="sidebar-nav flex-grow-1" id="desktopNav"></nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-outline-light btn-sm w-100 mb-2" id="btnSidebarSave">Simpan Progres</button>
+      <button class="btn btn-platinum btn-sm w-100" id="btnSidebarExit">Keluar</button>
+      <div class="sidebar-foot-note">© 2027 Mariani, S.Pd</div>
+    </div>
+  </aside>
+
+  <!-- ==================== OFFCANVAS MOBILE ==================== -->
+  <div class="offcanvas offcanvas-start app-offcanvas" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="./assets/logosd.png" alt="Logo SD" style="width:40px;height:40px;object-fit:contain;">
+        <div>
+          <h6 class="offcanvas-title mb-0" id="mobileNavLabel">Jurnal 7 Kebiasaan Hebat</h6>
+          <small class="text-muted">Kelas 2 · SDN 2 Bulurejo</small>
+        </div>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div class="sidebar-user mx-3 mt-2" id="sidebarUserMobile">
+        <div class="avatar">👨‍👩‍👦</div>
+        <div class="sidebar-user-info">
+          <div class="fw-bold" id="sideUserNameMobile">Mode Tamu</div>
+          <small id="sideUserRoleMobile">Silakan masuk</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav flex-grow-1" id="mobileMenuNav"></nav>
+      <div class="sidebar-foot">
+        <button class="btn btn-outline-light btn-sm w-100 mb-2" id="btnMobileSave">Simpan Progres</button>
+        <button class="btn btn-platinum btn-sm w-100" id="btnMobileExit">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-content">
+    <div class="container-fluid px-3 px-lg-4 py-3 py-lg-4">
+
+      <!-- ===== PAGE: DASHBOARD / LOGIN ===== -->
+      <section id="page-dashboard" class="app-page">
+        <!-- Hero -->
+        <div class="hero-card">
+          <div class="hero-logos">
+            <img src="./assets/logokabupaten.jpg" alt="Logo Pemerintah Kabupaten Tanah Bumbu" class="hero-logo-kab">
+            <img src="./assets/logosd.png" alt="Logo SD Negeri 2 Bulurejo" class="hero-logo-sd">
+          </div>
+          <div class="hero-text">
+            <div class="hero-eyebrow">PEMERINTAH KABUPATEN TANAH BUMBU · DINAS PENDIDIKAN</div>
+            <h1 class="hero-title">Jurnal 7 Kebiasaan Anak Indonesia Hebat</h1>
+            <h2 class="hero-subtitle">Kelas 2 SD Negeri 2 Bulurejo</h2>
+            <p class="hero-tagline">🧻 Ayo Bimbing Anak Latihan Rutin 7 Kebiasaan Hebat 🏆</p>
+            <p class="hero-goal">👨‍👩‍👦.Tujuan : Membantu anak membentuk karakter hebat</p>
+          </div>
+        </div>
+
+        <!-- Login panel (guest) -->
+        <div id="loginPanel" class="card shadow-soft mt-3">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h5 class="section-title mb-0">🔐 Masuk Aplikasi</h5>
+              <div class="btn-group" role="group" aria-label="Pilih peran">
+                <button type="button" class="btn btn-role active" id="tabRoleParent">👩‍🦱 Orang Tua Siswa</button>
+                <button type="button" class="btn btn-role" id="tabRoleAdmin">👩‍🏫 Guru / Admin</button>
+              </div>
+            </div>
+
+            <form id="loginForm" autocomplete="off">
+              <div id="parentLoginFields">
+                <label for="loginStudent" class="form-label fw-semibold">👩‍🦱-PILIH SISWA</label>
+                <select id="loginStudent" class="form-select form-control-lg-soft mb-3">
+                  <option value="">-- Pilih Nama Siswa Anak Bapak/Ibu --</option>
+                </select>
+                <label for="loginParentName" class="form-label fw-semibold">Nama Orang Tua / Wali <span class="text-muted fw-normal">(opsional, untuk tanda tangan laporan)</span></label>
+                <input type="text" id="loginParentName" class="form-control form-control-lg-soft mb-3" placeholder="Contoh: Ibu ... / Bapak ...">
+              </div>
+              <label for="loginPassword" class="form-label fw-semibold">🔑 Password</label>
+              <div class="input-group input-group-lg-soft mb-3">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan password dari Grup WhatsApp">
+                <button class="btn btn-outline-secondary" type="button" id="btnTogglePass" title="Tampilkan/Sembunyikan Password">👁</button>
+              </div>
+              <div id="loginAlert" class="alert d-none" role="alert"></div>
+              <button type="submit" class="btn btn-primary-hebat btn-lg px-5">SIMPAN</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Greeting & welcome (visible after login or always below login) -->
+        <div class="row g-3 mt-3" id="dashboardContent">
+          <div class="col-lg-7">
+            <div class="card shadow-soft h-100">
+              <div class="card-body p-4">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                  <h5 class="section-title mb-2">💌 Sambutan Guru Kelas 2</h5>
+                  <button type="button" class="btn-narrate" data-narrate="greeting" title="Dengarkan Sambutan Guru (AI Narrator Indonesia)">🔊 AI Narrator</button>
+                </div>
+                <p class="greeting-text" id="greetingText"></p>
+                <div class="teacher-mini d-flex align-items-center gap-3 mt-3">
+                  <img src="./assets/noto_guru.png" alt="Mariani, S.Pd" class="teacher-mini-photo">
+                  <div>
+                    <div class="fw-bold">MARIANI, S.Pd</div>
+                    <small class="text-muted">Guru Kelas 2 · SD Negeri 2 Bulurejo<br>NIP. 196903232001032003</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="card shadow-soft h-100">
+              <div class="card-body p-4">
+                <h5 class="section-title mb-3">📅 Prosedur Umum Pengisian Jurnal</h5>
+                <div class="milestone-list">
+                  <div class="milestone"><span class="milestone-emoji">💛</span><div><strong>Minimal 1 bulan (setiap hari)</strong><p>untuk <b>menanamkan</b> 7 kebiasaan anak hebat</p></div></div>
+                  <div class="milestone"><span class="milestone-emoji">💚</span><div><strong>3 bulan berturut-turut</strong><p>agar menjadi <b>kebiasaan rutin</b> anak</p></div></div>
+                  <div class="milestone"><span class="milestone-emoji">🏆</span><div><strong>6 bulan</strong><p>untuk 100% berhasil <b>membudayakan</b> 7 kebiasaan anak hebat yang akan mendarah daging</p></div></div>
+                </div>
+                <div class="quick-actions mt-3">
+                  <button class="btn btn-primary-hebat w-100" id="btnStartJournal">✍️ Mulai Mengisi Jurnal Anak</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress 1 bulan berjalan -->
+        <div class="card shadow-soft mt-3" id="progressCard">
+          <div class="card-body p-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h5 class="section-title mb-1">📊 Progres 7 Kebiasaan — <span id="progressMonthLabel"></span></h5>
+                <small class="text-muted" id="progressSubLabel">1 bulan yang sedang berjalan</small>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge-pill bg-emerald" id="progressOverallBadge">Rata-rata 0%</span>
+                <span class="badge-pill bg-silver" id="progressDaysBadge">0 hari tercatat</span>
+                <button class="btn btn-outline-danger btn-sm" id="btnResetProgress">🔄 Reset Progres Bulan Ini</button>
+              </div>
+            </div>
+            <div class="row g-3" id="progressGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PAGE: JURNAL BIMBINGAN ===== -->
+      <section id="page-journal" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">📖 Jurnal Bimbingan Anak</h3>
+            <div class="page-sub" id="journalIdentity">Nama Siswa · Nama Orang Tua</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-hebat btn-sm" id="btnOpenHabitDrawer">🧭 Navigasi Jurnal Kebiasaan</button>
+            <button class="btn btn-outline-hebat btn-sm" id="btnJournalNarrate">🔊 AI Narrator</button>
+          </div>
+        </div>
+
+        <div class="card shadow-soft mb-3">
+          <div class="card-body p-3 p-md-4">
+            <div class="guidance-box mb-3">
+              <span>💡</span> Isi Bulan dan tanggal untuk memulai Mengisi Jurnal Bimbingan Anak
+            </div>
+            <div class="row g-3">
+              <div class="col-md-3">
+                <label for="journalMonth" class="form-label fw-semibold">🗓 Pilih Bulan</label>
+                <select id="journalMonth" class="form-select"></select>
+              </div>
+              <div class="col-md-3">
+                <label for="journalDate" class="form-label fw-semibold">🗓 Isi Tanggal</label>
+                <input type="date" id="journalDate" class="form-control">
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">📆 Hari</label>
+                <input type="text" id="journalDay" class="form-control" readonly>
+              </div>
+              <div class="col-md-3">
+                <label class="form-label fw-semibold">🕒 Waktu Isi</label>
+                <input type="text" id="journalTimestamp" class="form-control" readonly>
+              </div>
+            </div>
+            <div class="indicator-legend mt-3">
+              <span class="fw-semibold me-2">Keterangan Indikator Pilihan:</span>
+              <span class="legend-item legend-green">🟢💚 Dilakukan = anak melakukan kegiatan tersebut.</span>
+              <span class="legend-item legend-red">❤ Tidak dilakukan = anak tidak melakukan kegiatan tersebut.</span>
+              <span class="legend-item legend-yellow">💛 Ragu-ragu = tidak jelas / tidak melihat anak melakukan kegiatan tersebut.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="guidance-box mb-3">
+          <span>🙏</span> Bimbing anak untuk melakukan kebiasaan berikut, isi dan centang kegiatan yang dilakukan anak. Kerjakan dengan sabar, jujur dan doa
+        </div>
+
+        <div id="habitsContainer"></div>
+
+        <!-- Refleksi -->
+        <div class="card shadow-soft mt-4" id="reflectionCard">
+          <div class="card-header-reflection">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <h4 class="mb-0">💭 Refleksi Orang Tua dan Siswa Hari Ini</h4>
+              <button type="button" class="btn-narrate" data-narrate="reflection" title="Dengarkan Panduan Refleksi">🔊 AI Narrator</button>
+            </div>
+            <p class="mb-0 mt-2">“Kebiasaan adalah perilaku berulang ulang untuk dibiasakan menjadi Budaya Hebat yang dilakukan anak secara mandiri”</p>
+            <p class="mb-0 mt-1 fw-semibold">Silakan Centang &amp; Isi Refleksi Hari Ini</p>
+          </div>
+          <div class="card-body p-3 p-md-4">
+            <div id="reflectionContainer"></div>
+            <div class="row g-3 mt-2">
+              <div class="col-lg-6">
+                <label for="reflectionCommitment" class="form-label fw-semibold">📝 Catatan &amp; Komitmen Pendampingan Orang Tua <small class="text-muted">(opsional)</small></label>
+                <textarea id="reflectionCommitment" class="form-control" rows="4" placeholder="Ringkasan yang dilakukan anak hari ini, tentang keberhasilan anak, item kebiasaan yang sulit bagi anak dan kendala yang dihadapi anak"></textarea>
+              </div>
+              <div class="col-lg-6">
+                <label for="reflectionStudent" class="form-label fw-semibold">🧒 Refleksi Siswa <small class="text-muted">(opsional)</small></label>
+                <textarea id="reflectionStudent" class="form-control" rows="4" placeholder="Tanyakan kepada anak: perasaan, tanggapan, keberhasilan, kesulitan, dan kendala hari ini, lalu catat jawabannya di sini"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between gap-2 mt-4 mb-2">
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-outline-hebat" id="btnJournalSave">💾 Simpan Progres</button>
+            <button class="btn btn-download" id="btnSaveAndExitJournal">💾🚪 Simpan dan Keluar</button>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary-hebat" id="btnToResult">✨ Lihat Hasil &amp; Pembahasan</button>
+            <button class="btn btn-outline-danger" id="btnJournalExit">🚪 Keluar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PAGE: HASIL & PEMBAHASAN ===== -->
+      <section id="page-result" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">✨ Hasil &amp; Pembahasan (Result &amp; Review)</h3>
+            <div class="page-sub" id="resultIdentity">Analisis otomatis jurnal bimbingan</div>
+          </div>
+          <button type="button" class="btn-narrate" data-narrate="result" title="Dengarkan Panduan Hasil & Pembahasan">🔊 AI Narrator</button>
+        </div>
+
+        <div class="guidance-box mb-3"><span>🌟</span> Bapak/ Ibu Hebat sudah membimbing Anak Hebat hari ini, Ayo kita diskusikan hasilnya, berikut ini kebiasaan yang sudah dilakukan anak</div>
+
+        <div id="resultEmpty" class="card shadow-soft d-none"><div class="card-body p-4 text-center text-muted">Belum ada isian jurnal. Silakan isi Jurnal Bimbingan terlebih dahulu.</div></div>
+        <div id="resultBody" class="d-none">
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="card shadow-soft score-card h-100">
+                <div class="card-body p-4 text-center">
+                  <div class="score-circle" id="resultScoreCircle">0%</div>
+                  <div class="score-criteria" id="resultCriteria">-</div>
+                  <div class="text-muted small mt-2" id="resultCountSummary">-</div>
+                  <div class="progress mt-3" style="height:12px;"><div class="progress-bar bg-success" id="resultScoreBar" style="width:0%"></div></div>
+                  <div class="mt-3 small text-start" id="resultMeta"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="card shadow-soft h-100">
+                <div class="card-body p-4">
+                  <h5 class="section-title mb-3">📊 Rekap 7 Kebiasaan</h5>
+                  <div class="table-responsive">
+                    <table class="table table-sm align-middle report-table">
+                      <thead><tr><th>Kebiasaan</th><th class="text-center">Dilakukan</th><th class="text-center">Tidak</th><th class="text-center">Ragu</th><th class="text-center">Persentase</th></tr></thead>
+                      <tbody id="resultHabitTable"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mt-1">
+            <div class="col-lg-6">
+              <div class="card shadow-soft h-100 border-positive">
+                <div class="card-body p-4">
+                  <h5 class="section-title mb-3">💚 Respon Positif &amp; Dukungan Moral</h5>
+                  <ul class="review-list" id="resultPositives"></ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card shadow-soft h-100 border-solution">
+                <div class="card-body p-4">
+                  <h5 class="section-title mb-3">💡 Solusi &amp; Rekomendasi Bimbingan</h5>
+                  <ul class="review-list" id="resultSolutions"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-soft mt-3">
+            <div class="card-body p-4">
+              <h5 class="section-title mb-3">📋 Detail Rekap Isian Jurnal Bimbingan</h5>
+              <div class="table-responsive">
+                <table class="table table-sm report-table">
+                  <thead><tr><th style="width:40px">No</th><th>Kebiasaan &amp; Item yang Dilakukan</th><th>Catatan Orang Tua</th><th>Saran / Masukan</th></tr></thead>
+                  <tbody id="resultDetailTable"></tbody>
+                </table>
+              </div>
+              <div class="row g-3 mt-3">
+                <div class="col-md-6"><div class="mini-note"><strong>Refleksi Orang Tua:</strong><div id="resultParentRef" class="mt-1"></div></div></div>
+                <div class="col-md-6"><div class="mini-note"><strong>Catatan &amp; Komitmen Pendampingan:</strong><div id="resultCommitment" class="mt-1"></div></div></div>
+                <div class="col-12"><div class="mini-note"><strong>Refleksi Siswa:</strong><div id="resultStudentRef" class="mt-1"></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar mt-3">
+            <button class="btn btn-primary-hebat btn-lg" id="btnSendWhatsapp">📤 Kirim dan Simpan</button>
+            <button class="btn btn-download btn-lg" id="btnDownloadPdf">📄 Unduh Laporan (PDF)</button>
+            <button class="btn btn-outline-hebat btn-lg" id="btnDownloadExcel">📊 Unduh Laporan (Excel)</button>
+            <button class="btn btn-outline-hebat btn-lg" id="btnPrintReport">🖨 Cetak</button>
+            <button class="btn btn-outline-secondary btn-lg" id="btnCopyWa">📋 Salin Pesan WA</button>
+            <button class="btn btn-outline-danger btn-lg" id="btnSaveAndExitResult">💾🚪 Simpan dan Keluar</button>
+          </div>
+
+          <div class="guidance-box mt-3"><span>🏆</span> Bapak/ Ibu Hebat dapat mengirim hasil jurnal membimbing Anak Hebat hari ini ke guru dan mengunduh laporannya, sebagai bahan evaluasi atau diskusi dengan guru, agar kebiasaan yang sudah dilakukan anak lebih meningkat esok hari</div>
+          <div class="disclaimer-note">Catatan: Analisis dan rekomendasi ini dibuat otomatis oleh sistem sebagai masukan pendampingan; guru tetap berhak memberikan penilaian dan bimbingan yang lebih mendalam secara manusiawi.</div>
+        </div>
+      </section>
+
+      <!-- ===== PAGE: LAPORAN & KOP SURAT ===== -->
+      <section id="page-report" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">📄 Laporan &amp; Kop Surat</h3>
+            <div class="page-sub">Pratinjau kop surat, identitas siswa, rekap jurnal, analisis, dan tanda tangan</div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary-hebat btn-sm" id="btnReportPdf">📄 Unduh Laporan (PDF)</button>
+            <button class="btn btn-outline-hebat btn-sm" id="btnReportExcel">📊 Unduh Laporan (Excel)</button>
+          </div>
+        </div>
+        <div class="card shadow-soft p-3 p-md-4">
+          <div id="reportPreview"></div>
+        </div>
+      </section>
+
+      <!-- ===== PAGE: PANDUAN ORANG TUA ===== -->
+      <section id="page-guide" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">📗 Panduan Orang Tua</h3>
+            <div class="page-sub">Bimbing anak dengan sabar, jujur, dan penuh kasih</div>
+          </div>
+        </div>
+
+        <div class="card shadow-soft p-4 mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h5 class="section-title mb-0">❤️ Prosedur Bimbingan Orang Tua Terhadap Anak</h5>
+            <button type="button" class="btn-narrate" data-narrate="guideParent" title="Dengarkan Prosedur Bimbingan">🔊 AI Narrator</button>
+          </div>
+          <ol class="guide-list" id="guideParentList"></ol>
+        </div>
+
+        <div class="card shadow-soft p-4 mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h5 class="section-title mb-0">📱 Prosedur Menggunakan Aplikasi Jurnal Bimbingan</h5>
+            <button type="button" class="btn-narrate" data-narrate="guideApp" title="Dengarkan Prosedur Aplikasi">🔊 AI Narrator</button>
+          </div>
+          <ol class="guide-list" id="guideAppList"></ol>
+        </div>
+
+        <div class="card shadow-soft p-4 mb-3">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h5 class="section-title mb-0">✍️ Di Halaman Jurnal Bimbingan &amp; Hasil</h5>
+            <button type="button" class="btn-narrate" data-narrate="guideJournal" title="Dengarkan Panduan Pengisian">🔊 AI Narrator</button>
+          </div>
+          <ol class="guide-list" id="guideJournalList"></ol>
+          <hr>
+          <h6 class="fw-bold mt-3">Pada Halaman Hasil &amp; Pembahasan (Result &amp; Review):</h6>
+          <ol class="guide-list" id="guideResultList" start="1"></ol>
+        </div>
+      </section>
+
+      <!-- ===== PAGE: FAQ ===== -->
+      <section id="page-faq" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">❓ FAQ — Pertanyaan yang Sering Diajukan</h3>
+            <div class="page-sub">Informasi untuk Orang Tua, Siswa, Guru &amp; Admin</div>
+          </div>
+        </div>
+        <div id="faqContainer"></div>
+      </section>
+
+      <!-- ===== PAGE: GURU / ADMIN ===== -->
+      <section id="page-admin" class="app-page d-none">
+        <div class="page-head">
+          <div>
+            <h3 class="page-title">👩‍🏫 Halaman Guru / Admin</h3>
+            <div class="page-sub">Identitas guru, pantauan jurnal harian, manajemen siswa &amp; pengaturan</div>
+          </div>
+        </div>
+
+        <!-- Identitas Guru -->
+        <div class="card shadow-soft p-4 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <img src="./assets/noto_guru.png" alt="Foto Mariani, S.Pd" class="admin-teacher-photo">
+            <div>
+              <div class="admin-badge">Wali Kelas 2</div>
+              <h4 class="mb-1">MARIANI, S.Pd</h4>
+              <p class="mb-0 text-muted">NIP. 196903232001032003</p>
+              <p class="mb-0 text-muted">Unit Kerja: SD Negeri 2 Bulurejo · Guru Kelas 2</p>
+              <p class="mb-0 mt-2 small text-muted">Jl. Transmigrasi KM.37 Blok B2 Desa Bulurejo Kec. Mantewe Kode Pos 72200</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="nav nav-pills admin-tabs mb-3" id="adminTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-admin-tab="monitor" type="button">📊 Pantauan Jurnal</button></li>
+          <li class="nav-item"><button class="nav-link" data-admin-tab="students" type="button">👥 Manajemen Siswa</button></li>
+          <li class="nav-item"><button class="nav-link" data-admin-tab="settings" type="button">⚙️ Kop Surat &amp; Keamanan</button></li>
+          <li class="nav-item"><button class="nav-link" data-admin-tab="reset" type="button">🔄 Reset Data</button></li>
+        </ul>
+
+        <!-- Tab: Pantauan -->
+        <div class="admin-tab-panel" data-admin-panel="monitor">
+          <div class="card shadow-soft p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="section-title mb-0">Rekap Jurnal Bimbingan Harian Orang Tua Siswa</h5>
+              <div class="d-flex gap-2">
+                <input type="search" id="monitorSearch" class="form-control form-control-sm" placeholder="Cari siswa / orang tua...">
+                <button class="btn btn-outline-hebat btn-sm" id="btnRefreshMonitor">🔄 Muat Ulang</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover report-table align-middle">
+                <thead><tr><th>No</th><th>Timestamp</th><th>Nama Siswa</th><th>Nama Orang Tua</th><th>Tanggal Bimbingan</th><th>Nilai Akhir</th><th>Aksi</th></tr></thead>
+                <tbody id="monitorTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Manajemen Siswa -->
+        <div class="admin-tab-panel d-none" data-admin-panel="students">
+          <div class="card shadow-soft p-4 mb-3">
+            <h5 class="section-title mb-3">➕ Tambah / Input Siswa Baru</h5>
+            <form id="studentForm" class="row g-2">
+              <input type="hidden" id="studentEditId">
+              <div class="col-md-2"><label class="form-label small">No</label><input type="number" id="stNo" class="form-control form-control-sm"></div>
+              <div class="col-md-5"><label class="form-label small">Nama Siswa *</label><input type="text" id="stName" class="form-control form-control-sm" required></div>
+              <div class="col-md-2"><label class="form-label small">NIPD</label><input type="text" id="stNipd" class="form-control form-control-sm"></div>
+              <div class="col-md-3"><label class="form-label small">JK</label><select id="stJk" class="form-select form-select-sm"><option value="L">L</option><option value="P">P</option></select></div>
+              <div class="col-md-3"><label class="form-label small">NISN</label><input type="text" id="stNisn" class="form-control form-control-sm"></div>
+              <div class="col-md-3"><label class="form-label small">Tempat Lahir</label><input type="text" id="stBirthPlace" class="form-control form-control-sm"></div>
+              <div class="col-md-3"><label class="form-label small">Tanggal Lahir</label><input type="date" id="stBirthDate" class="form-control form-control-sm"></div>
+              <div class="col-md-3"><label class="form-label small">Agama</label><select id="stReligion" class="form-select form-select-sm"></select></div>
+              <div class="col-md-3"><label class="form-label small">Nama Ayah</label><input type="text" id="stFather" class="form-control form-control-sm"></div>
+              <div class="col-md-2"><label class="form-label small">Kelas</label><input type="text" id="stClass" class="form-control form-control-sm" value="2"></div>
+              <div class="col-md-3 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary-hebat btn-sm flex-grow-1" id="btnStudentSubmit">💾 Simpan Siswa</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="btnStudentCancel">Batal</button>
+              </div>
+            </form>
+          </div>
+          <div class="card shadow-soft p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h5 class="section-title mb-0">Daftar Siswa Kelas 2 <span id="studentCountBadge" class="badge-pill bg-emerald ms-2">0</span></h5>
+              <input type="search" id="studentSearch" class="form-control form-control-sm" placeholder="Cari nama / NIPD / NISN...">
+            </div>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover table-sm report-table align-middle">
+                <thead><tr><th>No</th><th>Nama</th><th>NIPD</th><th>JK</th><th>NISN</th><th>Tempat Lahir</th><th>Tgl Lahir</th><th>Agama</th><th>Nama Ayah</th><th>Kelas</th><th>Aksi</th></tr></thead>
+                <tbody id="studentTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Pengaturan -->
+        <div class="admin-tab-panel d-none" data-admin-panel="settings">
+          <div class="card shadow-soft p-4">
+            <h5 class="section-title mb-3">📜 Pengaturan Kop Surat &amp; Keamanan</h5>
+            <form id="settingsForm" class="row g-3">
+              <div class="col-md-6"><label class="form-label small fw-semibold">Baris Kop 1</label><input type="text" id="setKop1" class="form-control form-control-sm"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Baris Kop 2</label><input type="text" id="setKop2" class="form-control form-control-sm"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Baris Kop 3</label><input type="text" id="setKop3" class="form-control form-control-sm"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">Alamat Sekolah</label><input type="text" id="setAddress" class="form-control form-control-sm"></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">Nomor WhatsApp Guru</label><input type="text" id="setWa" class="form-control form-control-sm"></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">Nama Guru (Tanda Tangan)</label><input type="text" id="setTeacherName" class="form-control form-control-sm"></div>
+              <div class="col-md-4"><label class="form-label small fw-semibold">NIP Guru</label><input type="text" id="setTeacherNip" class="form-control form-control-sm"></div>
+              <hr class="col-12">
+              <div class="col-md-6"><label class="form-label small fw-semibold">🔑 Password Baru Orang Tua <small class="text-muted">(kosongkan jika tidak diubah)</small></label><input type="password" id="setParentPass" class="form-control form-control-sm" autocomplete="new-password"></div>
+              <div class="col-md-6"><label class="form-label small fw-semibold">🔑 Password Baru Admin <small class="text-muted">(kosongkan jika tidak diubah)</small></label><input type="password" id="setAdminPass" class="form-control form-control-sm" autocomplete="new-password"></div>
+              <div class="col-12"><button type="submit" class="btn btn-primary-hebat">💾 Simpan Pengaturan</button></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab: Reset -->
+        <div class="admin-tab-panel d-none" data-admin-panel="reset">
+          <div class="card shadow-soft p-4">
+            <h5 class="section-title mb-3 text-danger">⚠️ Reset Data</h5>
+            <p>Gunakan fitur ini pada awal tahun ajaran baru atau saat ingin mengosongkan data jurnal.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-outline-danger" id="btnResetEntriesOnly">🧹 Hapus Semua Jurnal (Siswa Tetap)</button>
+              <button class="btn btn-danger" id="btnResetAllData">🗑 Reset Semua Data &amp; Kembalikan Daftar Siswa Awal</button>
+            </div>
+            <div class="form-text mt-3">Tindakan ini tidak dapat dibatalkan. Disarankan mengunduh laporan sebelum mereset.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer">
+    © 2027 Mariani, S.Pd- SD Negeri 2 Bulurejo-Jl. Transmigrasi RT 10 Desa Bulu Rejo Kec. Mantewe Kab. Tanah Bumbu
+  </footer>
+
+  <!-- ==================== HABIT NAVIGATION DRAWER ==================== -->
+  <div class="habit-drawer-backdrop d-none" id="habitDrawerBackdrop"></div>
+  <aside class="habit-drawer" id="habitDrawer" aria-label="Navigasi Jurnal Kebiasaan">
+    <div class="habit-drawer-head">
+      <h6 class="mb-0">🧭 Navigasi Jurnal Kebiasaan</h6>
+      <button class="btn-close" id="btnCloseHabitDrawer" aria-label="Tutup"></button>
+    </div>
+    <div class="habit-drawer-body" id="habitDrawerBody"></div>
+    <div class="habit-drawer-foot">
+      <small class="text-muted">Klik kebiasaan untuk langsung menuju isiannya.</small>
+      <button class="btn btn-primary-hebat btn-sm w-100 mt-2" id="btnDrawerToResult">✨ Lihat Hasil &amp; Pembahasan</button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL: DETAIL ENTRY ==================== -->
+  <div class="modal fade" id="entryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📋 Detail Jurnal Bimbingan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body" id="entryModalBody"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="app-toast d-none" id="appToast"></div>
+
+  <!-- Print-only report container -->
+  <div id="printReport" class="d-none"></div>
+
+  <!-- Scripts lokal (offline) -->
+  <script src="./vendor/bootstrap.bundle.min.js"></script>
+  <script src="./vendor/jspdf.umd.min.js"></script>
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script src="./assets-data.js"></script>
+  <script src="./data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
